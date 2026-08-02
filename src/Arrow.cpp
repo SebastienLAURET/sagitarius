@@ -12,7 +12,7 @@ const sf::Vector2f &Arrow::getTrajectoir() const {
   return _trajectoir;
 }
 
-void Arrow::applyGravity(sf::Vector2f&gravity) {
+void Arrow::applyGravity(const sf::Vector2f&gravity) {
   _trajectoir.x += gravity.x;
   _trajectoir.y -= gravity.y;
 }
@@ -25,13 +25,20 @@ bool Arrow::isAlive() const {
   return (std::chrono::high_resolution_clock::now() - _creation).count() < ARROW_DURATION_LIFE;
 }
 
-const sf::Vector2f &Arrow::move() {
+bool Arrow::isStepDue() {
   std::chrono::duration<double> diffTime = std::chrono::high_resolution_clock::now() - _lastUpdate;
-  if (diffTime.count() >= ARROW_DELTA_TIME) {
-    _lastUpdate = std::chrono::high_resolution_clock::now();
-    updatePosition();
-    adjustRotation();
+
+  if (diffTime.count() < ARROW_DELTA_TIME) {
+    return false;
   }
+  _lastUpdate += std::chrono::duration_cast<std::chrono::high_resolution_clock::duration>(
+                    std::chrono::duration<double>(ARROW_DELTA_TIME));
+  return true;
+}
+
+const sf::Vector2f &Arrow::move() {
+  updatePosition();
+  adjustRotation();
   return getPosition();
 }
 

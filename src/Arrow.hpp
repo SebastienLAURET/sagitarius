@@ -19,8 +19,9 @@ public:
   Arrow(sf::Vector2f, sf::Vector2f);
   const sf::Vector2f &getTrajectoir() const;
   bool isAlive() const;
+  bool isStepDue();
 
-  void applyGravity(sf::Vector2f&gravity);
+  void applyGravity(const sf::Vector2f&gravity);
   void setTrajectoir(sf::Vector2f&);
   const sf::Vector2f &move();
 

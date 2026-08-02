@@ -34,22 +34,31 @@ void Univairse::playerCancelViewFinder() {
 
 void Univairse::playerShoot() {
   if (_vFinder) {
-    _arrow = _vFinder->shootArrow();
+    if (_arrow == NULL) {
+      _arrow = _vFinder->shootArrow();
+    }
     deleteViewFinder();
   }
 }
 
 void Univairse::updateArrow() {
-  if (_arrow != NULL && _arrow->isAlive()) {
+  int step = 0;
+
+  if (_arrow == NULL) {
+    return;
+  }
+  while (step < ARROW_MAX_STEP_PER_UPDATE && _arrow->isStepDue()) {
     sf::Vector2f gravity = calculateGravity(_arrow->getPosition());
     _arrow->applyGravity(gravity);
     _arrow->move();
+    step++;
+    if (checkCollision()) {
+      deleteArrow();
+      return;
+    }
   }
-  if (_arrow != NULL
-    && (!_arrow->isAlive()
-        || checkCollision())) {
-    delete _arrow;
-    _arrow = NULL;
+  if (!_arrow->isAlive()) {
+    deleteArrow();
   }
 }
 
@@ -57,20 +66,20 @@ bool  Univairse::isArrowAlive() {
   return _arrow != NULL;
 }
 
-const std::list<sf::Shape*> *Univairse::getDrawableObject() const {
-  std::list<sf::Shape*> *drawableObject = new std::list<sf::Shape*>();
+std::list<sf::Shape*> Univairse::getDrawableObject() const {
+  std::list<sf::Shape*> drawableObject;
 
   for (auto elemPlannet : _planets) {
-    drawableObject->push_front(elemPlannet);
+    drawableObject.push_front(elemPlannet);
   }
   for (auto elemPlayer : _players) {
-    drawableObject->push_front(elemPlayer);
+    drawableObject.push_front(elemPlayer);
   }
   if (_vFinder) {
-    drawableObject->push_front(_vFinder);
+    drawableObject.push_front(_vFinder);
   }
   if (_arrow) {
-    drawableObject->push_front(_arrow);
+    drawableObject.push_front(_arrow);
   }
   return drawableObject;
 }
@@ -80,6 +89,9 @@ void Univairse::initPlanets() {
   initPlayers(*tmpPlanet);
   _planets.push_front(tmpPlanet);
   _planets.push_front(new Planet(900, 400, 50));
+  _planets.push_front(new Planet(1250, 650, 180));
+  _planets.push_front(new Planet(1300, 180, 70));
+  _planets.push_front(new Planet(250, 180, 40));
 }
 
 void Univairse::initPlayers(Planet &planet) {
@@ -91,6 +103,11 @@ void Univairse::initPlayers(Planet &planet) {
 void Univairse::deleteViewFinder() {
   delete _vFinder;
   _vFinder = NULL;
+}
+
+void Univairse::deleteArrow() {
+  delete _arrow;
+  _arrow = NULL;
 }
 
 sf::Vector2f  Univairse::calculateGravity(sf::Vector2f pos) const {
