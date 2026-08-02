@@ -1,6 +1,7 @@
 // CONF
 
-#define DELTA_MOVE 1
+// degres par frame, soit DELTA_MOVE * WINDOW_FPS degres par seconde
+#define DELTA_MOVE 2
 
 #define WINDOW_FPS 60
 
