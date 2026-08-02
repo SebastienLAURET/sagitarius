@@ -89,6 +89,9 @@ void Univairse::initPlanets() {
   initPlayers(*tmpPlanet);
   _planets.push_front(tmpPlanet);
   _planets.push_front(new Planet(900, 400, 50));
+  _planets.push_front(new Planet(1250, 650, 180));
+  _planets.push_front(new Planet(1300, 180, 70));
+  _planets.push_front(new Planet(250, 180, 40));
 }
 
 void Univairse::initPlayers(Planet &planet) {
