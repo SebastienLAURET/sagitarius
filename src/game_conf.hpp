@@ -9,7 +9,10 @@
 #define ARROW_RATE_MOVE_TIME 0.2
 #define ARROW_MAX_STEP_PER_UPDATE 5
 
-#define PLANET_RATE_GRAVITY 1000
+#define VIEWFINDER_MAX_POWER 200
+
+// diviseur : plus la valeur est petite, plus la gravite est forte
+#define PLANET_RATE_GRAVITY 10
 
 // MACRO
 

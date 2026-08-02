@@ -25,7 +25,14 @@ void ViewFinder::update(int x, int y) {
 }
 
 sf::Vector2f ViewFinder::getMove() const {
-  return sf::Vector2f(_fin.x - _origine.x, _origine.y - _fin.y);
+  sf::Vector2f  vec(_fin.x - _origine.x, _origine.y - _fin.y);
+  double        len = sqrt(pow(vec.x, 2) + pow(vec.y, 2));
+
+  if (len > VIEWFINDER_MAX_POWER) {
+    vec.x *= VIEWFINDER_MAX_POWER / len;
+    vec.y *= VIEWFINDER_MAX_POWER / len;
+  }
+  return vec;
 }
 
 Arrow *ViewFinder::shootArrow() const {
