@@ -30,12 +30,13 @@ public:
   bool                          isArrowAlive();
   void                          updateArrow();
 
-  const std::list<sf::Shape*>   *getDrawableObject() const;
+  std::list<sf::Shape*>         getDrawableObject() const;
 
 private:
   void          initPlanets();
   void          initPlayers(Planet &planet);
   void          deleteViewFinder();
+  void          deleteArrow();
   sf::Vector2f  calculateGravity(sf::Vector2f) const;
   bool          checkCollision() const;
 };

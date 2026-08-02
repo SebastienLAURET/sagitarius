@@ -7,9 +7,9 @@
 int main()
 {
   sf::RenderWindow        window(sf::VideoMode(1600, 900), "SFML works!");
-  const std::list<sf::Shape*>   *listDrawableElem;
   Univairse               univairse;
 
+  window.setFramerateLimit(WINDOW_FPS);
   while (window.isOpen()) {
     sf::Event event;
     while (window.pollEvent(event)) {
@@ -30,16 +30,12 @@ int main()
         univairse.playerShoot();
       }
     }
-    do {
-      univairse.updateArrow();
-      window.clear();
-      listDrawableElem = univairse.getDrawableObject();
-      for (auto drawableElem: *listDrawableElem) {
-        window.draw(*drawableElem);
-      }
-      window.display();
-    } while (univairse.isArrowAlive());
-    delete listDrawableElem;
+    univairse.updateArrow();
+    window.clear();
+    for (auto drawableElem: univairse.getDrawableObject()) {
+      window.draw(*drawableElem);
+    }
+    window.display();
   }
   return 0;
 }
